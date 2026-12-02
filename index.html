@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rainbowsaurus Games | Indie Game Studio</title>
     <meta name="keywords" content="Rainbowsaurus Games, Indie Game Studio, Godot Engine, C# Game Development, Pixel Art, 2D RPG, Wandersoul, Yu Abendroth, Buggy Juice, UI/UX Design">
+    <link rel="icon" type="image/png" sizes="44x40" href="./favicon.png">
     <link rel="icon" type="image/svg+xml" href="graphics/favicon.svg">
-    <meta name="description" content="Discover Rainbowsaurus Games – an independent indie game studio focused on Godot, C#, atmospheric pixel art, and the 2D RPG Wandersoul.">
+    <meta name="description" content="Rainbowsaurus Games is the indie game studio by Yu Abendroth. Specialized in Godot, C# programming, atmospheric pixel art, and the upcoming 2D RPG Wandersoul.">
     <meta name="google-site-verification" content="google-site-verification=RTpRKqdhZVk2YWy2exUzlrP7iewX-W0zW5m9p5V91Ak">
     <meta property="og:title" content="Rainbowsaurus Games | Indie Game Studio">
     <meta property="og:description" content="Discover indie games made with Godot, pixel art, and C# by Rainbowsaurus Games.">
-    <meta property="og:image" content="https://rainbowsaurusgames.github.io/Rainbowsaurus-Games-Website/graphics/RainbowsaurusLogoSep25.gif">
-    <meta property="og:url" content="https://rainbowsaurusgames.github.io/Rainbowsaurus-Games-Website/index.html">
+    <meta property="og:image" content="https://rainbowsaurus.games/graphics/RainbowsaurusLogoSep25.gif">
+    <meta property="og:url" content="https://rainbowsaurus.games/index.html">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -38,7 +39,7 @@
 
         <div class="studio-hero-content">
             <div class="logo-wrapper">
-                <img src="graphics/RainbowsaurusLogoSep25.gif" alt="Rainbowsaurus Games Logo" class="studio-logo-centered">
+                <img src="graphics/RainbowsaurusLogoSep25.gif" alt="Rainbowsaurus Games - Indie Game Studio Logo" class="studio-logo-centered">
                 <div class="pixel-speech-bubble" id="dino-bubble"></div>
             </div>
         </div>
@@ -56,12 +57,14 @@
         <!-- NEWS TERMINAL -->
         <section class="news-terminal slide-hidden">
             <div class="terminal-header">
-                <span class="terminal-title"><span class="cursor-blink">></span> SYSTEM.LOG // LATEST_UPDATES</span>
+                <span class="terminal-title"><span class="cursor-blink">&gt;</span> SYSTEM.LOG // LATEST_UPDATES</span>
             </div>
             <div id="news-feed" class="terminal-body">
                 <p style="color: var(--text-muted); font-family: monospace;">Loading data...</p>
             </div>
         </section>
+
+        <!-- GAMES BENTO GRID -->
         <main class="bento-grid">
             <section class="card large-card slide-hidden">
                 <a href="https://itch.io" target="_blank" class="hover-scale" style="flex-shrink: 0; display: flex; justify-content: center; width: 100%; max-width: 250px;">
@@ -71,7 +74,10 @@
                     <span class="badge badge-csharp" style="margin-bottom: 10px; display: inline-block;">In Development</span>
                     <h2>Wandersoul</h2>
                     <p>A story-focused 2D top-down RPG. Developed in Godot using C#. At its core are complex story branches, captivating lore, and a handcrafted pixel-art world with lots of custom character artwork and atmosphere. The player plays as themselves or takes on a fictional role, interacting directly with characters through the fourth wall.</p>
-                    <a href="https://itch.io" target="_blank" class="project-btn btn-pink">View on itch.io</a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                        <a href="https://itch.io" target="_blank" class="project-btn btn-pink">View on itch.io</a>
+                        <a href="#wandersoul-cast" class="project-btn btn-cyan">Meet the Cast ↓</a>
+                    </div>
                 </div>
             </section>
 
@@ -109,11 +115,203 @@
             </section>
         </main>
 
+        <!-- WANDERSOUL CHARACTER CAST RUBRIK (SPOTLIGHT CAROUSEL) -->
+        <section id="wandersoul-cast" class="cast-section slide-hidden">
+            <div class="cast-header">
+                <img src="graphics/WSLOGO.png" alt="Wandersoul Logo" class="cast-logo">
+                <span class="accent-tag">Wandersoul // Character Archive</span>
+                <h2><span class="cursor-blink">&gt;</span> Meet the Cast</h2>
+                <p>Get to know the companions and mysterious figures that populate the world of Wandersoul.</p>
+            </div>
+
+            <div class="cast-slider-wrapper">
+                <button class="cast-arrow left-arrow" aria-label="Previous Character">&lt;</button>
+
+                <div class="cast-grid" id="cast-carousel">
+
+                    <!-- Charakter 1: Wandersoul (Reinweiß) -->
+                    <article class="cast-card is-active" style="--cast-accent: var(--accent-white);">
+                        <div class="cast-portrait-col">
+                            <div class="cast-portrait">
+                                <img id="wandersoul-portrait-img" src="graphics/character_art/WandersoulKonzept.png" alt="Wandersoul Portrait">
+                                <button type="button"
+                                        class="portrait-form-toggle"
+                                        data-target="wandersoul-portrait-img"
+                                        data-human-img="graphics/character_art/WandersoulKonzept.png"
+                                        data-dog-img="graphics/character_art/Wander.png"
+                                        data-dog-fallback="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2032%22%20width%3D%22275%22%20height%3D%22435%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%20%20%20%3Crect%20width%3D%2220%22%20height%3D%2232%22%20fill%3D%22%231A1D24%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2307308B%22%20opacity%3D%220.5%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%2231%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2307308B%22%20opacity%3D%220.5%22/%3E%0A%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232A2421%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232A2421%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%23B8B8B8%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%227%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%224%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2307308B%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%223%22%20fill%3D%22%23F8F9FA%22/%3E%0A%20%20%20%20%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2210%22%20height%3D%222%22%20fill%3D%22%2307308B%22/%3E%0A%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2218%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%2219%22%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%23C30A4D%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2226%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2212%22%20y%3D%2226%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%235C3820%22/%3E%0A%3C/svg%3E"
+                                        data-human-icon="🙂"
+                                        data-dog-icon="🐶"
+                                        title="Switch Form"
+                                        aria-label="Switch Form">🐶</button>
+                            </div>
+                            <span class="cast-role-tag">Protagonist</span>
+                        </div>
+                        <div class="cast-info-col">
+                            <div class="cast-name-row">
+                                <h3>WANDERSOUL</h3>
+                                <span class="cast-pronouns">???</span>
+                            </div>
+                            <ul class="cast-steckbrief">
+                                <li><strong>Nature:</strong> Optimistic, loyal, adventurous, protective</li>
+                                <li><strong>Likes:</strong> Colorful things, exciting movies, travelling around</li>
+                                <li><strong>Hobbies:</strong> Drawing, comics</li>
+                                <li><strong>Abilities:</strong> Can turn into a floofy version of himself, ice magic, art that captures emotions</li>
+                                <li><strong>Quirk:</strong> Vegetarian</li>
+                            </ul>
+                            <p class="cast-bio">This is your vessel! A traveller from another world who is said to be either a good omen or a bad one... Either way, impossible to ignore.</p>
+                            <div class="cast-quote">"..."</div>
+                        </div>
+                    </article>
+
+                    <!-- Charakter 2: Lysander (Exaktes Halstuch-Blau #07308B) -->
+                    <article class="cast-card is-next" style="--cast-accent: var(--accent-royal-blue);">
+                        <div class="cast-portrait-col">
+                            <div class="cast-portrait">
+                                <img id="lysander-portrait-img" src="graphics/character_art/LysanderKonzept.png" alt="Lysander Portrait">
+                                <button type="button"
+                                        class="portrait-form-toggle"
+                                        data-target="lysander-portrait-img"
+                                        data-human-img="graphics/character_art/LysanderKonzept.png"
+                                        data-dog-img="graphics/character_art/LysanderFloofKonzept.png"
+                                        data-dog-fallback="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2032%22%20width%3D%22275%22%20height%3D%22435%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%20%20%20%3Crect%20width%3D%2220%22%20height%3D%2232%22%20fill%3D%22%231A1D24%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2307308B%22%20opacity%3D%220.5%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%2231%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2307308B%22%20opacity%3D%220.5%22/%3E%0A%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232A2421%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232A2421%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%23B8B8B8%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%227%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%224%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2307308B%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%223%22%20fill%3D%22%23F8F9FA%22/%3E%0A%20%20%20%20%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2210%22%20height%3D%222%22%20fill%3D%22%2307308B%22/%3E%0A%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2218%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%2219%22%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%23C30A4D%22/%3E%0A%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2226%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%235C3820%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2212%22%20y%3D%2226%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%235C3820%22/%3E%0A%3C/svg%3E"
+                                        data-human-icon="🙂"
+                                        data-dog-icon="🐶"
+                                        title="Switch between Human &amp; Dog Form"
+                                        aria-label="Switch between Human and Dog Form">🐶</button>
+                            </div>
+                            <span class="cast-role-tag">Companion</span>
+                        </div>
+                        <div class="cast-info-col">
+                            <div class="cast-name-row">
+                                <h3>LYSANDER</h3>
+                                <span class="cast-pronouns">He/Him</span>
+                            </div>
+                            <ul class="cast-steckbrief">
+                                <li><strong>Nature:</strong> Optimistic, loyal, adventurous, protective</li>
+                                <li><strong>Likes:</strong> Colorful things, exciting movies, travelling around</li>
+                                <li><strong>Hobbies:</strong> Drawing, comics</li>
+                                <li><strong>Abilities:</strong> Can turn into a floofy version of himself, ice magic, art that captures emotions</li>
+                                <li><strong>Quirk:</strong> Vegetarian</li>
+                            </ul>
+                            <p class="cast-bio">A young shapeshifter looking for his place in the world. After finding out he is the chosen one, he is initially thrilled to go on an epic quest - just like in video games!</p>
+                            <div class="cast-quote">"Wait a second... so you say I am something like a videogame character? That is so cool!"</div>
+                        </div>
+                    </article>
+
+                    <!-- Charakter 2: Rhinco -->
+                    <article class="cast-card is-next" style="--cast-accent: var(--accent-rhinco-blue);">
+                        <div class="cast-portrait-col">
+                            <div class="cast-portrait">
+                                <!-- Einfach dein Bild unter graphics/character_art/Rhinco.png speichern -->
+                                <img src="graphics/character_art/Rhinco.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2032%22%20width%3D%22250%22%20height%3D%22395%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%20%20%20%3Crect%20width%3D%2220%22%20height%3D%2232%22%20fill%3D%22%231A1D24%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2300F0FF%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%2231%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2300F0FF%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%226%22%20height%3D%222%22%20fill%3D%22%2300F0FF%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%228%22%20height%3D%223%22%20fill%3D%22%2300F0FF%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%23F8F9FA%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2211%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2210%22%20height%3D%223%22%20fill%3D%22%2300F0FF%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2219%22%20width%3D%2212%22%20height%3D%227%22%20fill%3D%22%2300F0FF%22%20opacity%3D%220.85%22/%3E%0A%20%20%20%20%20%20%20%20%0A%3C/svg%3E';" alt="Rhinco Portrait">
+                            </div>
+                            <span class="cast-role-tag">Companion</span>
+                        </div>
+                        <div class="cast-info-col">
+                            <div class="cast-name-row">
+                                <h3>RHINCO</h3>
+                                <span class="cast-pronouns">He/Him</span>
+                            </div>
+                            <ul class="cast-steckbrief">
+                                <li><strong>Nature:</strong> Loyal, direct, protective</li>
+                                <li><strong>Likes:</strong> Clear plans, honest answers, campfires</li>
+                                <li><strong>Hobbies:</strong> Training, keeping watch, sharpening gear</li>
+                                <li><strong>Abilities:</strong> Close-combat tactics, unwavering resolve</li>
+                                <li><strong>Quirk:</strong> Notices when you mess with the fourth wall</li>
+                            </ul>
+                            <p class="cast-bio">A determined companion with a strong sense of justice. He stands by your side in dangerous moments—and won't hesitate to comment on your questionable player choices.</p>
+                            <div class="cast-quote">"I'm keeping an eye on you—and on whatever button you're about to press."</div>
+                        </div>
+                    </article>
+
+                    <!-- Charakter 3: Beispiel-Karte (Night Merchant) -->
+                    <article class="cast-card is-far-next" style="--cast-accent: var(--accent-yellow);">
+                        <div class="cast-portrait-col">
+                            <div class="cast-portrait">
+                                <!-- Einfach dein Bild unter graphics/character_art/... speichern und hier im src eintragen -->
+                                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2032%22%20width%3D%22250%22%20height%3D%22395%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%20%20%20%3Crect%20width%3D%2220%22%20height%3D%2232%22%20fill%3D%22%231A1D24%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%23FFCC00%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%2231%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%23FFCC00%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%226%22%20height%3D%222%22%20fill%3D%22%23FFCC00%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%223%22%20fill%3D%22%23FFCC00%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%226%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%226%22%20fill%3D%22%23FFCC00%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%226%22%20fill%3D%22%23FFCC00%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFCC00%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFCC00%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%223%22%20y%3D%2216%22%20width%3D%2214%22%20height%3D%2210%22%20fill%3D%22%23FFCC00%22%20opacity%3D%220.85%22/%3E%0A%20%20%20%20%20%20%20%20%0A%3C/svg%3E" alt="Night Merchant Portrait Placeholder">
+                            </div>
+                            <span class="cast-role-tag">Merchant</span>
+                        </div>
+                        <div class="cast-info-col">
+                            <div class="cast-name-row">
+                                <h3>???</h3>
+                                <span class="cast-pronouns">She/Her</span>
+                            </div>
+                            <ul class="cast-steckbrief">
+                                <li><strong>Nature:</strong> Enigmatic, business-minded, nocturnal</li>
+                                <li><strong>Likes:</strong> Rare curiosities, shiny coins, midnight</li>
+                                <li><strong>Hobbies:</strong> Appraising relics, midnight bargaining</li>
+                                <li><strong>Abilities:</strong> Shadow-stepping, finding impossible items</li>
+                                <li><strong>Quirk:</strong> Despises cats and daylight</li>
+                            </ul>
+                            <p class="cast-bio">A mysterious figure who only sets up shop after nightfall. She always seems to have the exact item you need—for a price.</p>
+                            <div class="cast-quote">"No refunds after sunrise. Take it or leave it, traveler."</div>
+                        </div>
+                    </article>
+
+                    <!-- Charakter 4: Beispiel-Karte (Chronicler) -->
+                    <article class="cast-card is-far-prev" style="--cast-accent: var(--accent-purple);">
+                        <div class="cast-portrait-col">
+                            <div class="cast-portrait">
+                                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2032%22%20width%3D%22250%22%20height%3D%22395%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%20%20%20%3Crect%20width%3D%2220%22%20height%3D%2232%22%20fill%3D%22%231A1D24%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%23AF52DE%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%2231%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%23AF52DE%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%222%22%20height%3D%223%22%20fill%3D%22%23AF52DE%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%226%22%20height%3D%222%22%20fill%3D%22%23AF52DE%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2214%22%20height%3D%222%22%20fill%3D%22%23AF52DE%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%228%22%20height%3D%225%22%20fill%3D%22%23F8F9FA%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2215%22%20width%3D%2212%22%20height%3D%2211%22%20fill%3D%22%23AF52DE%22%20opacity%3D%220.85%22/%3E%0A%20%20%20%20%20%20%20%20%0A%3C/svg%3E" alt="Character 04 Portrait Placeholder">
+                            </div>
+                            <span class="cast-role-tag">Chronicler</span>
+                        </div>
+                        <div class="cast-info-col">
+                            <div class="cast-name-row">
+                                <h3>[CHARACTER 04]</h3>
+                                <span class="cast-pronouns">They/Them</span>
+                            </div>
+                            <ul class="cast-steckbrief">
+                                <li><strong>Nature:</strong> Curious, slightly scatterbrained, observant</li>
+                                <li><strong>Likes:</strong> Old legends, starry skies, strong tea</li>
+                                <li><strong>Hobbies:</strong> Mapping forgotten ruins, sketching constellations</li>
+                                <li><strong>Abilities:</strong> Ancient rune translation, memory magic</li>
+                                <li><strong>Quirk:</strong> Collects forgotten stories from travelers</li>
+                            </ul>
+                            <p class="cast-bio">A wandering scholar documenting the shifting anomalies of the world. Placeholder profile ready to be filled with your next Wandersoul character.</p>
+                            <div class="cast-quote">"Every timeline leaves footprints if you know where to look."</div>
+                        </div>
+                    </article>
+
+                    <!-- Charakter 5: Beispiel-Karte (Wildcard) -->
+                    <article class="cast-card is-prev" style="--cast-accent: var(--accent-green);">
+                        <div class="cast-portrait-col">
+                            <div class="cast-portrait">
+                                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2032%22%20width%3D%22250%22%20height%3D%22395%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%20%20%20%3Crect%20width%3D%2220%22%20height%3D%2232%22%20fill%3D%22%231A1D24%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2300E676%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%2231%22%20width%3D%2220%22%20height%3D%221%22%20fill%3D%22%2300E676%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%226%22%20height%3D%222%22%20fill%3D%22%2300E676%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22%2300E676%22%20opacity%3D%220.9%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%223%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%223%22%20fill%3D%22%2316181D%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2215%22%20width%3D%2212%22%20height%3D%229%22%20fill%3D%22%2300E676%22%20opacity%3D%220.75%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%2300E676%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2212%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%222%22%20fill%3D%22%2300E676%22/%3E%0A%20%20%20%20%20%20%20%20%0A%3C/svg%3E" alt="Character 05 Portrait Placeholder">
+                            </div>
+                            <span class="cast-role-tag">Wildcard</span>
+                        </div>
+                        <div class="cast-info-col">
+                            <div class="cast-name-row">
+                                <h3>[CHARACTER 05]</h3>
+                                <span class="cast-pronouns">Any</span>
+                            </div>
+                            <ul class="cast-steckbrief">
+                                <li><strong>Nature:</strong> Playful, unpredictable, sharp-witted</li>
+                                <li><strong>Likes:</strong> Riddles, shortcuts, a little bit of chaos</li>
+                                <li><strong>Hobbies:</strong> Eavesdropping, pranks, parkour</li>
+                                <li><strong>Abilities:</strong> Illusion tricks, slipping through locked doors</li>
+                                <li><strong>Quirk:</strong> Appears in places that shouldn't be reachable</li>
+                            </ul>
+                            <p class="cast-bio">Friend, rival, or simply an observer? Their true motives depend heavily on how you treat the world and its inhabitants.</p>
+                            <div class="cast-quote">"You're taking the main road? Boring! Follow me."</div>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="cast-arrow right-arrow" aria-label="Next Character">&gt;</button>
+                <div class="cast-dots" id="cast-dots"></div>
+            </div>
+        </section>
+
         <footer class="minimal-footer">
             <p>Questions, feedback, or interested in a collaboration?</p>
             <a href="mailto:yuabendroth@gmail.com" class="contact-button animated-bg">Get in touch</a>
             <nav class="footer-nav slide-hidden">
-                <a href="index.html" class="nav-tab tab-cyan active">Studio & Games</a>
+                <a href="index.html" class="nav-tab tab-cyan active">Studio &amp; Games</a>
                 <a href="about.html" class="nav-tab tab-pink">Developer Profile</a>
                 <a href="impressum.html" class="nav-tab tab-yellow">Legal Notice</a>
                 <a href="datenschutz.html" class="nav-tab tab-green">Privacy Policy</a>
@@ -150,5 +348,134 @@
     </div>
 
     <script src="script.js"></script>
+    <!-- Cast Spotlight Carousel Script (automatisch für beliebig viele Karten) -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const carousel = document.getElementById('cast-carousel');
+        if (!carousel || carousel.dataset.initialized === 'true') return;
+        carousel.dataset.initialized = 'true';
+
+        const cards = Array.from(carousel.querySelectorAll('.cast-card'));
+        const leftBtn = document.querySelector('.cast-arrow.left-arrow');
+        const rightBtn = document.querySelector('.cast-arrow.right-arrow');
+        const dotsContainer = document.getElementById('cast-dots');
+        const total = cards.length;
+        if (total === 0) return;
+
+        let currentIndex = 0;
+
+        // Punkte-Navigation automatisch passend zur Kartenanzahl erzeugen
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            cards.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = 'cast-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Character ' + (idx + 1));
+                dot.addEventListener('click', () => {
+                    currentIndex = idx;
+                    updateCarousel();
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateCarousel() {
+            const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.cast-dot')) : [];
+            cards.forEach((card, i) => {
+                card.classList.remove('is-active', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next');
+                const diff = (i - currentIndex + total) % total;
+
+                if (diff === 0) {
+                    card.classList.add('is-active');
+                } else if (diff === total - 1) {
+                    card.classList.add('is-prev');
+                } else if (diff === 1) {
+                    card.classList.add('is-next');
+                } else if (diff <= Math.floor(total / 2)) {
+                    card.classList.add('is-far-next');
+                } else {
+                    card.classList.add('is-far-prev');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function goPrev() {
+            currentIndex = (currentIndex - 1 + total) % total;
+            updateCarousel();
+        }
+
+        function goNext() {
+            currentIndex = (currentIndex + 1) % total;
+            updateCarousel();
+        }
+
+        if (leftBtn) leftBtn.addEventListener('click', goPrev);
+        if (rightBtn) rightBtn.addEventListener('click', goNext);
+
+        // Klick direkt auf die seitlich angeteaserten Karten blättert ebenfalls weiter
+        cards.forEach((card, idx) => {
+            card.addEventListener('click', () => {
+                if (card.classList.contains('is-prev')) {
+                    goPrev();
+                } else if (card.classList.contains('is-next')) {
+                    goNext();
+                }
+            });
+        });
+
+        // Wisch-Geste (Touch Swipe) für Handys & Tablets
+        let touchStartX = 0;
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX - touchStartX > 45) goPrev();
+            if (touchStartX - touchEndX > 45) goNext();
+        }, { passive: true });
+
+        // Gestalt-Umschalter direkt oben links im Portrait-Bild (🐶 <-> 🙂)
+        const toggleButtons = carousel.querySelectorAll('.portrait-form-toggle');
+        toggleButtons.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Verhindert, dass ein Klick die Karte weiterblättert
+                const targetId = btn.getAttribute('data-target');
+                const portraitBox = btn.closest('.cast-portrait');
+                const imgEl = (portraitBox ? portraitBox.querySelector('img') : null) || document.getElementById(targetId);
+                if (!imgEl) return;
+
+                const isAlt = btn.classList.toggle('is-alt-form');
+                const nextSrc = isAlt ? btn.getAttribute('data-dog-img') : btn.getAttribute('data-human-img');
+                const fallbackSrc = btn.getAttribute('data-dog-fallback');
+                const humanIcon = btn.getAttribute('data-human-icon') || '🙂';
+                const dogIcon = btn.getAttribute('data-dog-icon') || '🐶';
+
+                // Wenn Hundegestalt aktiv ist, zeige den Smiley zum Zurückwechseln (und umgekehrt)
+                btn.textContent = isAlt ? humanIcon : dogIcon;
+
+                imgEl.style.opacity = '0';
+                setTimeout(() => {
+                    if (isAlt && fallbackSrc) {
+                        imgEl.onerror = () => {
+                            imgEl.onerror = null;
+                            imgEl.src = fallbackSrc;
+                        };
+                    } else {
+                        imgEl.onerror = null;
+                    }
+                    imgEl.src = nextSrc;
+                    imgEl.style.opacity = '1';
+                }, 120);
+            });
+        });
+
+        updateCarousel();
+    });
+    </script>
 </body>
 </html>

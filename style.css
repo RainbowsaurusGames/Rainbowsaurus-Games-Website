@@ -6,6 +6,7 @@
     --text-main: #F8F9FA;
     --text-muted: #A0AEC0;
     --border-color: #333842;
+    /* Standard Studio-Akzentfarben */
     --accent-red: #FF3B30;
     --accent-orange: #FF9500;
     --accent-yellow: #FFCC00;
@@ -14,6 +15,26 @@
     --accent-petrol: #00A896;
     --accent-purple: #AF52DE;
     --accent-pink: #FF477E;
+    /* Neue Charakter- & Container-Akzentfarben */
+    --accent-white: #FFFFFF; /* Reinweiß (z.B. für Wandersoul / Vessel) */
+    --accent-silver: #CBD5E1; /* Kühles Silber / Mondlicht */
+    --accent-lysander-blue: #07308B; /* Exakter Blauton von Lysanders Halstuch & Auge */
+    --accent-rhinco-blue: #6c76bc; /* Alias für Lysanders Halstuch-Blau */
+    --accent-lysander-shirt: #C30A4D; /* Exakter Beerenton von Lysanders Oberteil */
+    --accent-sky-blue: #2393D0; /* Himmelblau aus Lysanders Artwork-Hintergrund */
+    --accent-royal-blue: #2563EB; /* Leuchtendes Königsblau */
+    --accent-ice-blue: #70E1FF; /* Helles Eismagie-Blau */
+    --accent-gold: #FFD700; /* Sattes Gold / Amulett-Gold */
+    --accent-amber: #F59E0B; /* Warmes Bernstein-Orange */
+    --accent-crimson: #DC143C; /* Dunkles Karmesinrot */
+    --accent-coral: #FF6B6B; /* Sanftes Korallenrot */
+    --accent-mint: #2EC4B6; /* Frisches Mint-Türkis */
+    --accent-emerald: #10B981; /* Dunkles Smaragdgrün */
+    --accent-lime: #AACC00; /* Kräftiges Lime-Grün */
+    --accent-lavender: #C77DFF; /* Sanftes Lavendel-Violett */
+    --accent-magenta: #FF007F; /* Kräftiges Neon-Magenta */
+    --accent-rose: #FB6F92; /* Sanftes Rosa */
+    --accent-bronze: #CD7F32; /* Warmes Bronze / Kupfer */
 }
 
 /* --- 2. GRUNDLAGEN --- */
@@ -1621,4 +1642,536 @@ body, a, button, label {
 
 .news-meta {
     flex-wrap: wrap; /* Lässt Tags in die nächste Zeile umbrechen, wenn es zu viele sind */
+}
+
+
+/* --- 22. WANDERSOUL CHARACTER CAST (SPOTLIGHT CAROUSEL) --- */
+.cast-section {
+    margin-top: 20px;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 10;
+}
+
+.cast-header {
+    text-align: center;
+    margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Pixel-perfekte Skalierung in festen Stufen (200% / 100% / 50% von 640x360px) */
+.cast-logo {
+    width: 1280px;
+    max-width: none;
+    height: auto;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    display: block;
+    align-self: center;
+    margin: -180px 0 -255px 0;
+    transform: translateX(-8px);
+    filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.25));
+    transition: filter 0.3s ease;
+}
+
+.cast-logo:hover {
+    filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.5));
+}
+
+.cast-header .accent-tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--accent-cyan);
+}
+
+.cast-header h2 {
+    font-size: 2rem;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.cast-header p {
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+/* --- FULL-WIDTH CAROUSEL BÜHNE --- */
+.cast-slider-wrapper {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0 10px 0;
+    overflow: hidden;
+}
+
+/* Feste Höhe auf Desktop verhindert jegliches Springen von Karten & Pfeilen */
+.cast-grid {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 580px;
+    padding: 15px 0 25px 0;
+}
+
+/* --- CHARAKTER-KARTE (GROSSES DOSSIER-FORMAT) --- */
+.cast-card {
+    background-color: var(--cast-bg, var(--bg-card));
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--cast-accent, var(--accent-cyan)) 14%, transparent) 0%, transparent 65%);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: stretch;
+    gap: 34px;
+    width: 860px;
+    max-width: calc(100vw - 40px);
+    height: 540px;
+    position: absolute;
+    top: 15px;
+    transform-origin: center center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.55s ease,
+                filter 0.55s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                background-color 0.35s ease;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Aktive Karte in der Mitte: Groß, scharf, leuchtend */
+.cast-card.is-active {
+    position: relative;
+    top: 0;
+    z-index: 10;
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: none;
+    border-color: var(--cast-accent, var(--accent-cyan));
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 0, 0, 0.3);
+    user-select: auto;
+}
+
+.cast-card.is-active:hover {
+    background-color: var(--bg-hover);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 22px color-mix(in srgb, var(--cast-accent, var(--accent-cyan)) 30%, transparent);
+}
+
+/* Vorherige Karte (links angeteasert, kleiner & ausgegraut) */
+.cast-card.is-prev {
+    z-index: 5;
+    transform: translateX(-875px) scale(0.84);
+    opacity: 0.42;
+    filter: grayscale(75%) brightness(0.65);
+    cursor: none;
+}
+
+.cast-card.is-prev:hover {
+    opacity: 0.62;
+    filter: grayscale(40%) brightness(0.8);
+    border-color: var(--cast-accent, var(--accent-cyan));
+}
+
+/* Nächste Karte (rechts angeteasert, kleiner & ausgegraut) */
+.cast-card.is-next {
+    z-index: 5;
+    transform: translateX(875px) scale(0.84);
+    opacity: 0.42;
+    filter: grayscale(75%) brightness(0.65);
+    cursor: none;
+}
+
+.cast-card.is-next:hover {
+    opacity: 0.62;
+    filter: grayscale(40%) brightness(0.8);
+    border-color: var(--cast-accent, var(--accent-cyan));
+}
+
+/* Weiter entfernte Karten im Karussell */
+.cast-card.is-far-prev {
+    z-index: 1;
+    transform: translateX(-1600px) scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cast-card.is-far-next {
+    z-index: 1;
+    transform: translateX(1600px) scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Die leuchtende Neon-Linie links an der Karte */
+.cast-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background-color: var(--cast-accent, var(--accent-cyan));
+    box-shadow: 0 0 16px var(--cast-accent, var(--accent-cyan));
+}
+
+/* --- GROSSER PORTRAIT-RAHMEN (275x435px im exakten 1000:1580 Format) --- */
+.cast-portrait-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    width: 275px;
+}
+
+.cast-portrait {
+    width: 275px;
+    aspect-ratio: 1000 / 1580; /* Exaktes Verhältnis deiner Charakterbilder (275 x 435 px) */
+    border-radius: 14px;
+    border: 3px solid var(--cast-accent, var(--accent-cyan));
+    background-color: #16181D;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+}
+
+.cast-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: opacity 0.2s ease;
+}
+
+.cast-card.is-active:hover .cast-portrait {
+    transform: scale(1.02);
+    box-shadow: 0 0 22px var(--cast-accent, var(--accent-cyan));
+}
+
+/* --- KLEINER GESTALT-UMSCHALTER OBEN LINKS IM BILD --- */
+.portrait-form-toggle {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 6;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(22, 24, 29, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 2px solid var(--cast-accent, var(--accent-pink));
+    color: var(--text-main);
+    font-size: 1.25rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                background-color 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+    padding: 0;
+}
+
+.portrait-form-toggle:hover {
+    transform: scale(1.15) rotate(-8deg);
+    background: rgba(32, 35, 42, 0.95);
+    box-shadow: 0 0 16px var(--cast-accent, var(--accent-pink));
+}
+
+.portrait-form-toggle.is-alt-form {
+    background: var(--cast-accent, var(--accent-pink));
+    color: var(--bg-main);
+    box-shadow: 0 0 18px var(--cast-accent, var(--accent-pink));
+}
+
+.cast-role-tag {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--cast-accent, var(--accent-cyan));
+    color: var(--cast-accent, var(--accent-cyan));
+    background-color: rgba(255, 255, 255, 0.04);
+    text-align: center;
+    width: 100%;
+}
+
+/* --- RECHTE TEXT-SPALTE MIT TABSTOP-AUSRICHTUNG IM STECKBRIEF --- */
+.cast-info-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cast-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.cast-name-row h3 {
+    font-size: 2rem;
+    color: var(--cast-accent, var(--accent-cyan));
+    text-shadow: 0 0 14px color-mix(in srgb, var(--cast-accent, var(--accent-cyan)) 55%, rgba(255, 255, 255, 0.25));
+    margin: 0;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.cast-pronouns {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.cast-steckbrief {
+    list-style: none;
+    margin: 0 0 16px 0;
+    padding: 0;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* CSS-Grid wirkt hier wie ein exakter Tabstopp:
+   Spalte 1 (Label) ist immer exakt 125px breit, Spalte 2 (Text) nimmt den Rest ein und bricht sauber untereinander um! */
+.cast-steckbrief li {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    align-items: baseline;
+    column-gap: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.cast-steckbrief strong {
+    color: var(--text-main);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cast-bio {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.cast-quote {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-main);
+    background-color: rgba(0, 0, 0, 0.4);
+    border-left: 3px solid var(--cast-accent, var(--accent-cyan));
+    padding: 12px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-top: auto;
+}
+
+/* --- DIE PFEIL-BUTTONS (FEST FIXIERTE HÖHE, KEIN SPRINGEN MEHR) --- */
+.cast-arrow {
+    position: absolute;
+    top: 285px; /* Fester Pixelwert passend zur 540px Karte, damit die Pfeile niemals vertikal springen */
+    transform: translateY(-50%);
+    z-index: 25;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(22, 24, 29, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 1.9rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.cast-arrow:hover {
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    transform: translateY(-50%) scale(1.12);
+}
+
+/* Sitzen im Freiraum links und rechts neben der 860px breiten Hauptkarte */
+.left-arrow {
+    left: calc(50% - 473px - 27px);
+}
+
+.right-arrow {
+    left: calc(50% + 473px - 27px);
+}
+
+/* --- PUNKTE-NAVIGATION UNTER DEM KARUSSELL --- */
+.cast-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    z-index: 20;
+}
+
+.cast-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    border: none;
+    cursor: none;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.cast-dot:hover {
+    background-color: var(--text-muted);
+    transform: scale(1.2);
+}
+
+.cast-dot.active {
+    background-color: var(--accent-cyan);
+    box-shadow: 0 0 12px var(--accent-cyan);
+    transform: scale(1.25);
+}
+
+/* --- TABLET & HANDY ANPASSUNGEN --- */
+@media screen and (max-width: 1024px) {
+    .cast-logo {
+        width: 640px;
+        max-width: none;
+        margin: -85px 0 -125px 0;
+        transform: translateX(-4px);
+    }
+
+    .cast-grid {
+        height: auto;
+        min-height: 680px;
+    }
+
+    .cast-card {
+        width: calc(100vw - 90px);
+        max-width: 620px;
+        height: auto;
+        min-height: 640px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .cast-card.is-prev,
+    .cast-card.is-next {
+        opacity: 0.18;
+        transform: translateX(-92%) scale(0.82);
+    }
+
+    .cast-card.is-next {
+        transform: translateX(92%) scale(0.82);
+    }
+
+    .left-arrow {
+        top: 320px;
+        left: 10px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.5rem;
+    }
+
+    .right-arrow {
+        top: 320px;
+        left: auto;
+        right: 10px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.5rem;
+    }
+
+    .cast-portrait-col {
+        width: 240px;
+    }
+
+    .cast-portrait {
+        width: 240px;
+    }
+
+    .cast-name-row {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cast-steckbrief li {
+        grid-template-columns: 110px 1fr;
+        text-align: left;
+    }
+
+    .cast-bio {
+        text-align: left;
+    }
+
+    .cast-quote {
+        text-align: left;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .cast-logo {
+        width: 320px;
+        max-width: none;
+        margin: -40px 0 -55px 0;
+        transform: translateX(-2px);
+    }
+
+    .cast-steckbrief li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        margin-bottom: 6px;
+    }
 }

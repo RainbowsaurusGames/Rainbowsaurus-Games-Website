@@ -400,3 +400,22 @@ if (newsFeed) {
             newsFeed.innerHTML = `<p style="color: var(--accent-red); font-family: monospace;">[ERROR] Konnte SYSTEM.LOG nicht laden. ${error}</p>`;
         });
 }
+/* --- CAST CAROUSEL SCROLLING --- */
+document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('cast-carousel');
+    const leftArrow = document.querySelector('.left-arrow');
+    const rightArrow = document.querySelector('.right-arrow');
+
+    if (carousel && leftArrow && rightArrow) {
+        // Berechnet die Scroll-Distanz basierend auf der Breite einer Karte plus Lücke
+        const scrollAmount = () => carousel.querySelector('.cast-card').offsetWidth + 30;
+
+        leftArrow.addEventListener('click', () => {
+            carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+        });
+
+        rightArrow.addEventListener('click', () => {
+            carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+        });
+    }
+});
